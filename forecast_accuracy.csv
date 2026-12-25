@@ -1,0 +1,4 @@
+model,validation_WAPE_%,test_WAPE_%
+naive,42.0,40.6
+moving_average,31.7,31.5
+weekday_average,31.0,29.3
