@@ -77,6 +77,16 @@ def main():
     results.to_csv(REPORTS / "simulation_results.csv", index=False)
     plan.to_csv(REPORTS / "reorder_plan.csv", index=False)
 
+    # 4. data behind the demand and forecast charts
+    weekday = demand.groupby([demand.date.dt.dayofweek.rename("day_no"),
+                              demand.date.dt.day_name().rename("day")]).units.mean().round(1)
+    weekday.reset_index().to_csv(REPORTS / "demand_by_weekday.csv", index=False)
+    name, y = next(iter(items.items()))
+    dates = demand[demand.item_id == name].sort_values("date").date.to_numpy()
+    pd.DataFrame({"item_id": name, "date": dates[-28:], "actual": y[-28:],
+                  "forecast": [round(float(model(y[:t], 1)[0]), 1) for t in range(n - 28, n)]}
+                 ).to_csv(REPORTS / "forecast_vs_actual.csv", index=False)
+
     plt.figure(figsize=(7, 4.5))
     for policy, group in results.groupby("picking"):
         plt.plot(group["fill_rate_%"], group["waste_%"], marker="o", label=policy)

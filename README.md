@@ -2,6 +2,8 @@
 
 How much should a dark store reorder each day so it wastes little without running out?
 
+> The committed results come from synthetic sample data, not real sales.
+
 ## What it does
 - Prepares daily demand for 20 high-selling items
 - Compares three forecasts: naive, 28-day average and same-weekday average
@@ -18,6 +20,8 @@ Order-up-to level = forecast demand over lead time + safety factor × standard d
 ```
 pip install -r requirements.txt
 python run_all.py
+python sensitivity.py
+python analysis.py
 python -m pytest
 ```
 Start with `reports/results.md`.
@@ -30,11 +34,13 @@ Download `sales_train_validation.csv` and `calendar.csv` from Kaggle's M5 Foreca
 - `src/forecast.py`: forecasting and error measures
 - `src/simulate.py`: stock simulation with expiry
 - `run_all.py`: runs the full pipeline
+- `sensitivity.py`: tests different shelf lives
+- `analysis.py`: item-level, lead-time and cost analysis
 - `tests/`: checks for the simulation
 
 ## Assumptions
 - Lead time is 2 days
-- Batches arrive with 2 to 5 sellable days left
+- Batches arrive with 2 to 5 sellable days left; FEFO's advantage depends on this variation
 - Unmet demand is lost
 - Orders are daily, with no pack sizes or minimums
 
