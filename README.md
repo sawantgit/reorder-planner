@@ -11,6 +11,11 @@ How much should a dark store reorder each day so it wastes little without runnin
 - Simulates expiring batches to compare FIFO and FEFO picking
 - Shows the trade-off between fill rate and waste
 
+## Sample result
+From synthetic data, not real sales.
+
+![Service vs waste trade-off](reports/tradeoff.png)
+
 ## Method
 The forecast is selected on 90 validation days and reported on the following 90 test days.
 
@@ -51,4 +56,4 @@ Download `sales_train_validation.csv` and `calendar.csv` from Kaggle's M5 Foreca
 - Costs are not modelled
 
 ## Tech stack
-Python, pandas, NumPy, Matplotlib, pytest
+Python, pandas, NumPy, Matplotlib, tabulate, pytest

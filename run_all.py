@@ -78,7 +78,7 @@ def main():
     plan.to_csv(REPORTS / "reorder_plan.csv", index=False)
 
     # 4. data behind the demand and forecast charts
-    weekday = demand.groupby([demand.date.dt.dayofweek.rename("day_no"),
+    weekday = demand.groupby([demand.date.dt.day_of_week.rename("day_no"),
                               demand.date.dt.day_name().rename("day")]).units.mean().round(1)
     weekday.reset_index().to_csv(REPORTS / "demand_by_weekday.csv", index=False)
     name, y = next(iter(items.items()))

@@ -31,7 +31,7 @@ def make_sample(n_items=20, n_days=730, seed=42):
         base = rng.uniform(8, 60)
         season = 1 + 0.15 * np.sin(2 * np.pi * np.arange(n_days) / 365 + rng.uniform(0, 6.3))
         noise = rng.gamma(12, 1 / 12, n_days)
-        units = rng.poisson(base * weekday[dates.dayofweek] * season * noise)
+        units = rng.poisson(base * weekday[dates.day_of_week] * season * noise)
         frames.append(pd.DataFrame({"item_id": f"SAMPLE_{i + 1:02d}",
                                     "date": dates, "units": units}))
     return pd.concat(frames, ignore_index=True)
