@@ -54,6 +54,7 @@ Download `sales_train_validation.csv` and `calendar.csv` from Kaggle's M5 Foreca
 - Not every food item in it is perishable
 - Recorded sales understate demand during stockouts
 - Costs are not modelled
+- The order rule ignores stock that is about to expire
 
 ## Tech stack
 Python, pandas, NumPy, Matplotlib, tabulate, pytest
